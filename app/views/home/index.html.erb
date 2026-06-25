@@ -1,0 +1,12 @@
+<% content_for :title, "Select Picker Prototype" %>
+
+<div class="home-page">
+  <h1 class="home-page__title">Select Picker Prototype</h1>
+  <p class="home-page__lead">ERB renders the shell, Stimulus opens and searches, and the users endpoint streams the options.</p>
+
+  <%= render "shared/select",
+        label: "Choose a user",
+        results_path: users_path,
+        placeholder: "Search users",
+        empty_state_text: "Search to load users" %>
+</div>

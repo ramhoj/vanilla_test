@@ -2,7 +2,7 @@
 require "fileutils"
 
 APP_ROOT = File.expand_path("..", __dir__)
-APP_NAME = "sorbet-test"
+APP_NAME = "vanilla-test"
 
 def system!(*args)
   system(*args, exception: true)

@@ -1,0 +1,43 @@
+<%# locals: (label:, results_path:, placeholder: "Search", empty_state_text: "No results", selected_label: nil, selected_value: nil) %>
+<% dropdown_id = "dropdown-#{SecureRandom.hex(4)}" %>
+
+<div
+  data-controller="select"
+  data-select-results-path-value="<%= results_path %>"
+  data-select-selected-value="<%= selected_value %>"
+>
+  <button
+    data-select-target="trigger"
+    type="button"
+    class="ui-button"
+    popovertarget="<%= dropdown_id %>"
+    style="anchor-name: --<%= dropdown_id %>"
+  >
+    <%= selected_label.presence || label %>
+  </button>
+
+  <div
+    id="<%= dropdown_id %>"
+    popover
+    class="dropdown__panel"
+    style="position-anchor: --<%= dropdown_id %>"
+    data-select-target="panel"
+    data-action="toggle->select#toggle"
+  >
+    <form data-select-target="form" action="<%= results_path %>" method="get" class="select-picker__search-form">
+      <input
+        type="search"
+        name="q"
+        placeholder="<%= placeholder %>"
+        autocomplete="off"
+        autofocus
+        class="select-picker__search"
+        data-select-target="search"
+        data-action="input->select#search"
+    ></form>
+
+    <div data-select-target="results" class="select-picker__results">
+      <div class="select-picker__empty"><%= empty_state_text %></div>
+    </div>
+  </div>
+</div>

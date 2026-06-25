@@ -1,0 +1,5 @@
+<% if @users.any? %>
+  <%= render @users %>
+<% else %>
+  <div class="select-picker__empty">No users found</div>
+<% end %>
